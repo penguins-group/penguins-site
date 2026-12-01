@@ -7,6 +7,27 @@
   <title>株式会社ペンギンズ | 同世代を、本気でぶっちぎれ。</title>
   <meta name="description" content="成長は、待っていても始まらない。本気でやるやつだけが、前に出る。私たちが見ているのは、今の実力じゃない。どこまでやるか。株式会社ペンギンズ コーポレート・インターン採用サイト。">
 
+  <!-- Rich Link: OGP / Twitter Card (SNS・チャット共有時の大判カード表示) -->
+  <link rel="canonical" href="https://penguins-group.github.io/penguins-site/">
+  <meta name="theme-color" content="#1F3F5A">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="株式会社ペンギンズ">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:url" content="https://penguins-group.github.io/penguins-site/">
+  <meta property="og:title" content="株式会社ペンギンズ | 同世代を、本気でぶっちぎれ。">
+  <meta property="og:description" content="成長は、待っていても始まらない。本気でやるやつだけが、前に出る。株式会社ペンギンズ コーポレート・インターン採用サイト。">
+  <meta property="og:image" content="https://penguins-group.github.io/penguins-site/ogp.png">
+  <meta property="og:image:secure_url" content="https://penguins-group.github.io/penguins-site/ogp.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="株式会社ペンギンズ ロゴと「同世代を、本気でぶっちぎれ。」">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="株式会社ペンギンズ | 同世代を、本気でぶっちぎれ。">
+  <meta name="twitter:description" content="成長は、待っていても始まらない。本気でやるやつだけが、前に出る。株式会社ペンギンズ コーポレート・インターン採用サイト。">
+  <meta name="twitter:image" content="https://penguins-group.github.io/penguins-site/ogp.png">
+  <meta name="twitter:image:alt" content="株式会社ペンギンズ ロゴと「同世代を、本気でぶっちぎれ。」">
+
   <!-- Google Fonts: Noto Sans JP Only -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -122,6 +143,33 @@
     @media (min-width: 1120px) {
       .header-desktop-nav {
         display: flex;
+      }
+    }
+
+    /* Responsive text: Japanese headings break at phrase boundaries (Chrome/Edge; others ignore) */
+    h1, h2, h3 {
+      word-break: auto-phrase;
+    }
+
+    /* Hero counter "1 / 3" must never stack vertically on phones */
+    #hero-slide-counter {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Narrow phones (360〜439px): Opening再生 becomes icon-only so the Menu pill stays inside the viewport */
+    @media (max-width: 439px) {
+      #replay-opening-btn {
+        width: 36px;
+        padding: 0;
+      }
+      #replay-opening-btn > span {
+        position: absolute !important;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
       }
     }
 
@@ -634,6 +682,21 @@
     .swim-bubble-2 { animation: swimBubbleFloat 1.5s 0.35s infinite ease-out; }
     .swim-bubble-3 { animation: swimBubbleFloat 1.3s 0.7s infinite ease-out; }
 
+    /* Swimming penguin flutter kick (two round feet, alternating) */
+    @keyframes swimFootKick {
+      0%, 100% { transform: rotate(-14deg); }
+      50%      { transform: rotate(14deg); }
+    }
+    .swim-foot-a,
+    .swim-foot-b {
+      transform-box: fill-box;
+      transform-origin: 100% 50%;
+      animation: swimFootKick 0.5s infinite ease-in-out;
+    }
+    .swim-foot-b {
+      animation-delay: -0.25s;
+    }
+
     @keyframes ambientSwimPairLTR {
       0%   { transform: translate3d(-220px, 6px, 0); opacity: 0; }
       10%  { opacity: 0.24; }
@@ -911,15 +974,17 @@
       <polygon points="0,100 10,66 19,80 33,36 43,58 56,20 66,48 78,30 90,60 100,42 100,100" fill="currentColor"/>
     </symbol>
 
-    <!-- Single Swimming Penguin Silhouette (Light) -->
+    <!-- Single Swimming Penguin (Same round character as the shore parade: round head, dot eye, short beak,
+         white belly, oval flipper, two round feet — drawn in a horizontal swim pose, light tones for navy backgrounds) -->
     <symbol id="swimming-penguin-light" viewBox="0 0 130 64">
-      <line x1="6" y1="26" x2="24" y2="26" stroke="#9CC4E0" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
-      <line x1="12" y1="36" x2="28" y2="36" stroke="#D3E6F2" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
-      <path fill="#FFFFFF" d="M30,33 C33,21 48,14 72,15 C86,15.5 97,20 104,25 L120,28.5 C122.5,29 122.5,31 120,31.8 L104,35.5 C95,42 80,46 60,45 C43,44 33,40 30,33 Z"/>
-      <path fill="#9CC4E0" d="M31,32 L21,27 L24,33 L20,38 L31,35 Z"/>
-      <path fill="#9CC4E0" opacity="0.45" d="M33,30 C39,19 54,15 76,16 C90,16.5 99,21 105,25.5 C94,23 76,22 57,24 C44,25.5 37,28 33,30 Z"/>
-      <circle cx="98" cy="26.5" r="2.1" fill="#1F3F5A"/>
-      <path class="swim-flipper" fill="#2E5A7D" d="M62,30 C56,37 51,47 54,51 C57,52 65,44 73,32 Z"/>
+      <line x1="3" y1="27" x2="15" y2="27" stroke="#9CC4E0" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
+      <line x1="6" y1="42" x2="17" y2="42" stroke="#D3E6F2" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+      <ellipse class="swim-foot-a" cx="29" cy="31" rx="5.5" ry="2.8" fill="#9CC4E0"/>
+      <ellipse class="swim-foot-b" cx="28.5" cy="38.5" rx="5.5" ry="2.8" fill="#9CC4E0"/>
+      <path fill="#D3E6F2" d="M32,35 C32,28 40,23 52,21.5 C62,20 72,19.5 80,17 C84,15.5 88,15 92,15.5 C98,16.5 102,20 103.5,24 L112,26.6 C113.5,27.1 113.5,28.6 112,29.2 L103.5,31.4 C102,38 96,43 86,45.5 C76,48 58,48 46,46 C37,44.5 32,40.5 32,35 Z"/>
+      <path fill="#FFFFFF" d="M46,40 C56,37.5 72,37 86,38 C93,38.5 97,40 95,42.2 C90,45.5 76,47 62,47 C52,47 46,45.5 44.5,43.5 C43.8,42.3 44.5,40.8 46,40 Z"/>
+      <circle cx="95" cy="22" r="2.2" fill="#1F3F5A"/>
+      <path class="swim-flipper" fill="#6E9EC2" d="M62,31 C57,35 54,41 56,44 C58.5,45.5 64,40 67,33 Z"/>
     </symbol>
 
     <!-- Fix #3: Paired 2-Penguin Swimming Pod with +3mm (~14px extra, ~26px clear gap & 8px vertical stagger) -->
@@ -3044,6 +3109,13 @@
       let lastScrollY = window.scrollY;
       let scrollStopTimer = null;
       let scrollTicking = false;
+      /* Belly-slide detection: smoothed scroll speed (px/ms) with hysteresis + minimum hold */
+      let lastScrollTime = performance.now();
+      let scrollSpeed = 0;
+      let slideHoldUntil = 0;
+      const SLIDE_ENTER_SPEED = 1.1;  // px per ms → start belly-slide
+      const SLIDE_EXIT_SPEED = 0.6;   // px per ms → back to waddle
+      const SLIDE_MIN_HOLD = 320;     // ms to keep sliding once started
 
       function updateHeaderScrollPenguin() {
         const scrollTop = window.scrollY || document.documentElement.scrollTop;
@@ -3060,21 +3132,39 @@
         const delta = scrollTop - lastScrollY;
         lastScrollY = scrollTop;
 
+        const now = performance.now();
+        const dt = Math.max(now - lastScrollTime, 8);
+        lastScrollTime = now;
+        const instantSpeed = Math.abs(delta) / dt;
+        scrollSpeed = scrollSpeed * 0.55 + instantSpeed * 0.45;
+
         if (Math.abs(delta) > 0.5) {
           headerPenguinDir.style.transform = delta < 0 ? 'scaleX(-1)' : 'scaleX(1)';
 
-          if (Math.abs(delta) > 28 && !prefersReducedMotion) {
-            headerPenguinSvg.classList.add('is-sliding');
-            headerPenguinSvg.classList.remove('is-waddling');
-          } else if (!prefersReducedMotion) {
-            headerPenguinSvg.classList.add('is-waddling');
-            headerPenguinSvg.classList.remove('is-sliding');
+          if (!prefersReducedMotion) {
+            const isSliding = headerPenguinSvg.classList.contains('is-sliding');
+            let slideNow;
+            if (isSliding) {
+              slideNow = now < slideHoldUntil || scrollSpeed > SLIDE_EXIT_SPEED;
+            } else {
+              slideNow = scrollSpeed > SLIDE_ENTER_SPEED || Math.abs(delta) > 28;
+              if (slideNow) slideHoldUntil = now + SLIDE_MIN_HOLD;
+            }
+
+            if (slideNow) {
+              headerPenguinSvg.classList.add('is-sliding');
+              headerPenguinSvg.classList.remove('is-waddling');
+            } else {
+              headerPenguinSvg.classList.add('is-waddling');
+              headerPenguinSvg.classList.remove('is-sliding');
+            }
           }
 
           if (scrollStopTimer) clearTimeout(scrollStopTimer);
           scrollStopTimer = setTimeout(function () {
             headerPenguinSvg.classList.remove('is-waddling', 'is-sliding');
-          }, 160);
+            scrollSpeed = 0;
+          }, headerPenguinSvg.classList.contains('is-sliding') ? 260 : 160);
         }
 
         headerBar.classList.toggle('shadow-xs', scrollTop > 10);
